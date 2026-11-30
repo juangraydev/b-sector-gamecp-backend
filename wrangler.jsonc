@@ -1,5 +1,5 @@
 {
-  "name": "bsecgcp-api",
+  "name": "b-sector-gamecp-backend",
   "main": "worker/index.js",
   "compatibility_date": "2025-04-01",
   "keep_vars": true,
