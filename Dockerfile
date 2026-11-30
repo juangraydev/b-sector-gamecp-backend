@@ -1,7 +1,9 @@
 FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \
-    SESSION_DB_PATH=/tmp/sessions.sqlite3
+    SESSION_DB_PATH=/data/sessions.sqlite3
+
+RUN mkdir /data
 
 WORKDIR /app
 COPY requirements.txt .

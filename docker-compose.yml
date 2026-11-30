@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SESSION_DB_PATH: /data/sessions.sqlite3
+    volumes:
+      - sessions:/data
+    expose:
+      - "8080"
+
+  # Publishes the API through a Cloudflare Tunnel; no inbound ports are opened.
+  # Create the tunnel in Zero Trust > Networks > Tunnels, add a public hostname
+  # pointing to http://api:8080, and put its token in .env as TUNNEL_TOKEN.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    depends_on:
+      - api
+
+volumes:
+  sessions:
