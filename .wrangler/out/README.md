@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "bsecgcp-api" generated at 2026-11-30T13:37:04.741Z.

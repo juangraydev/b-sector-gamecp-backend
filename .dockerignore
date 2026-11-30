@@ -1,0 +1,9 @@
+.venv
+.env
+.env.*
+__pycache__
+*.sqlite3*
+node_modules
+.wrangler
+test_gamecp.py
+requirements-dev.txt
